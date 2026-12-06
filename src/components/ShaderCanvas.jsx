@@ -44,7 +44,7 @@ const FRAGMENT_SHADER = `
     float v = 0.0;
     float a = 0.5;
     mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < 3; i++) {
       v += a * noise(p);
       p = rot * p * 2.02 + vec2(1.7, 9.2);
       a *= 0.5;
@@ -247,7 +247,7 @@ export default function ShaderCanvas({ theme = 'dark', accentHex = '#38bdf8', sh
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.65);
+      const dpr = Math.min(window.devicePixelRatio || 1, 0.9);
       const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
       const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
       if (canvas.width !== w || canvas.height !== h) {

@@ -31,30 +31,31 @@ export default function App() {
   const [accentHex, setAccentHex] = useState('#38bdf8');
   const [selectedProject, setSelectedProject] = useState(null);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [coords, setCoords] = useState({ x: '0.50', y: '0.50' });
 
   const mainStageRef = useRef(null);
+  const coordsRef = useRef(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.setAttribute('lang', lang);
   }, [theme, lang]);
 
-  // Track cursor coordinates for p5aholic architectural frame HUD
+  // Track cursor coordinates via direct DOM ref (zero React re-renders on pointermove!)
   useEffect(() => {
     let throttle = 0;
     const onMove = (e) => {
       const now = performance.now();
-      if (now - throttle < 60) return;
+      if (now - throttle < 80) return;
       throttle = now;
-      setCoords({
-        x: (e.clientX / Math.max(window.innerWidth, 1)).toFixed(2),
-        y: (e.clientY / Math.max(window.innerHeight, 1)).toFixed(2),
-      });
+      if (coordsRef.current) {
+        const x = (e.clientX / Math.max(window.innerWidth, 1)).toFixed(2);
+        const y = (e.clientY / Math.max(window.innerHeight, 1)).toFixed(2);
+        coordsRef.current.textContent = `XY(${x}, ${y}) · GLSL_MODE_0${shaderMode + 1}`;
+      }
     };
     window.addEventListener('pointermove', onMove, { passive: true });
     return () => window.removeEventListener('pointermove', onMove);
-  }, []);
+  }, [shaderMode]);
 
   // Reset scroll of inner stage when switching sections
   const handleNavigate = (secId) => {
@@ -115,8 +116,8 @@ export default function App() {
       </div>
 
       <div className="frame-outer-bottom">
-        <span className="frame-telemetry">
-          XY({coords.x}, {coords.y}) · GLSL_MODE_0{shaderMode + 1}
+        <span ref={coordsRef} className="frame-telemetry">
+          XY(0.50, 0.50) · GLSL_MODE_0{shaderMode + 1}
         </span>
         <span className="frame-telemetry">
           {lang === 'es' ? 'GRANADA, ESPAÑA · UGR ETSIIT' : 'GRANADA, SPAIN · UGR ETSIIT'}

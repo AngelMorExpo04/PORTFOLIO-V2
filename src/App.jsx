@@ -139,11 +139,33 @@ export default function App() {
         <span className="corner-mark bl" aria-hidden="true" />
         <span className="corner-mark br" aria-hidden="true" />
 
-        {/* Persistent Left Architectural Sidebar (p5aholic.me layout) */}
+        {/* Persistent Left Architectural Sidebar (p5aholic.me layout) / Mobile Top Header */}
         <header className="frame-sidebar">
-          <div className="brand-block" onClick={() => handleNavigate('home')} role="button" tabIndex={0}>
-            <h2 className="brand-name">{PROFILE.shortName}</h2>
-            <p className="brand-role">{PROFILE.headline[lang]}</p>
+          <div className="sidebar-top-row">
+            <div className="brand-block" onClick={() => handleNavigate('home')} role="button" tabIndex={0}>
+              <h2 className="brand-name">{PROFILE.shortName}</h2>
+              <p className="brand-role">{PROFILE.headline[lang]}</p>
+            </div>
+
+            {/* Mobile Quick Controls Bar */}
+            <div className="mobile-quick-controls">
+              <button
+                type="button"
+                onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+                aria-label="Toggle theme"
+              >
+                {theme === 'dark' ? '☀' : '☾'}
+              </button>
+              <button type="button" onClick={() => setLang((l) => (l === 'es' ? 'en' : 'es'))}>
+                {lang.toUpperCase()}
+              </button>
+              <button type="button" onClick={() => setShaderMode((m) => (m + 1) % 3)}>
+                {SHADER_LABELS[shaderMode]}
+              </button>
+              <a href={PROFILE.cv} target="_blank" rel="noreferrer" className="mobile-cv-chip">
+                CV
+              </a>
+            </div>
           </div>
 
           <nav className="frame-nav" aria-label="Primary Navigation">
@@ -162,22 +184,6 @@ export default function App() {
               );
             })}
           </nav>
-
-          {/* Mobile Quick Controls Bar */}
-          <div className="mobile-quick-controls">
-            <button
-              type="button"
-              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-            >
-              {theme === 'dark' ? '☀ Light' : '☾ Dark'}
-            </button>
-            <button type="button" onClick={() => setLang((l) => (l === 'es' ? 'en' : 'es'))}>
-              {lang.toUpperCase()}
-            </button>
-            <button type="button" onClick={() => setShaderMode((m) => (m + 1) % 3)}>
-              {SHADER_LABELS[shaderMode]}
-            </button>
-          </div>
 
           <div className="sidebar-footer-links">
             <a href={PROFILE.cv} target="_blank" rel="noreferrer" className="sidebar-cv-pill">

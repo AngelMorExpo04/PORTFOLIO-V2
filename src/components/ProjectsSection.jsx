@@ -21,7 +21,9 @@ export default function ProjectsSection({
   initialFilter = 'all',
 }) {
   const [activeCategory, setActiveCategory] = useState(initialFilter);
-  const [viewMode, setViewMode] = useState('3d'); // '3d' (vanholtz) | 'grid' (fast bento)
+  const [viewMode, setViewMode] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth <= 960 ? 'grid' : '3d'
+  ); // '3d' (vanholtz desktop) | 'grid' (visual bento default on mobile)
   const [query, setQuery] = useState('');
   const [hoveredProject, setHoveredProject] = useState(projects[0]);
 

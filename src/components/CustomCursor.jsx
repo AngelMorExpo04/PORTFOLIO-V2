@@ -37,6 +37,12 @@ export default function CustomCursor() {
     const onMove = (e) => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
+
+      // Move outer circle immediately 1:1 with the real pointer (zero lag)
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0)`;
+      }
+
       if (!visible) {
         ring.x = mouse.x;
         ring.y = mouse.y;
@@ -72,17 +78,11 @@ export default function CustomCursor() {
     let raf = 0;
     const render = () => {
       raf = requestAnimationFrame(render);
-      // Outer circle moves fast & crisp with the pointer
-      ring.x += (mouse.x - ring.x) * 0.48;
-      ring.y += (mouse.y - ring.y) * 0.48;
 
-      // Center dot trails slightly behind the circle and settles back to center
-      dot.x += (mouse.x - dot.x) * 0.14;
-      dot.y += (mouse.y - dot.y) * 0.14;
+      // Center dot trails smoothly behind the instant outer circle
+      dot.x += (mouse.x - dot.x) * 0.18;
+      dot.y += (mouse.y - dot.y) * 0.18;
 
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ring.x}px, ${ring.y}px, 0)`;
-      }
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${dot.x}px, ${dot.y}px, 0)`;
       }

@@ -250,7 +250,7 @@ a {
   padding: 2rem 1.6rem;
   border-right: 1px solid var(--border-line);
   background: linear-gradient(180deg, var(--bg-surface) 0%, transparent 100%);
-  backdrop-filter: blur(8px);
+  backdrop-filter: none;
 }
 
 .brand-block {
@@ -391,7 +391,7 @@ a {
   background: var(--bg-surface);
   border-color: var(--border-strong);
   color: var(--fg-primary);
-  backdrop-filter: blur(10px);
+  backdrop-filter: none;
 }
 
 .action-btn.secondary:hover {
@@ -435,7 +435,7 @@ a {
   font-size: 0.7rem;
   color: var(--fg-secondary);
   margin-bottom: 1.35rem;
-  backdrop-filter: blur(10px);
+  backdrop-filter: none;
 }
 
 .pulse-green {
@@ -579,7 +579,7 @@ a {
   border: 1px solid var(--border-line);
   cursor: pointer;
   text-align: right;
-  backdrop-filter: blur(10px);
+  backdrop-filter: none;
   transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease,
     background 0.25s ease;
 }
@@ -754,7 +754,7 @@ a {
   background: var(--bg-surface-strong);
   border: 1px solid var(--border-line);
   box-shadow: var(--shadow-card);
-  backdrop-filter: blur(18px);
+  backdrop-filter: none;
   overflow-y: auto;
   cursor: pointer;
   transition: border-color 0.3s ease;
@@ -1439,7 +1439,7 @@ a {
   inset: 0;
   z-index: 100;
   background: rgba(5, 5, 8, 0.74);
-  backdrop-filter: blur(8px);
+  backdrop-filter: none;
   display: flex;
   justify-content: flex-end;
   animation: fadeIn 0.22s ease;
@@ -1790,7 +1790,7 @@ a {
   background: var(--bg-surface-strong);
   border: 1px solid var(--border-line);
   padding: 1.5rem;
-  backdrop-filter: blur(14px);
+  backdrop-filter: none;
 }
 
 .identity-card {
@@ -2733,17 +2733,35 @@ a {
 }
 
 /* ==========================================================================
-   CUSTOM INTERACTIVE CURSOR (Leading Circle + Trailing Center Dot)
+   CUSTOM INTERACTIVE CURSOR
+   Outer circle = native OS hardware SVG cursor (0ms latency, 1000Hz)
+   Inner dot = smooth GPU trailing center dot
    ========================================================================== */
 
 @media (hover: hover) and (pointer: fine) {
-  html.has-custom-cursor,
-  html.has-custom-cursor * {
-    cursor: none !important;
+  html.has-custom-cursor[data-theme='dark'],
+  html.has-custom-cursor[data-theme='dark'] * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='14' fill='none' stroke='%23f5f5f7' stroke-width='1.5'/%3E%3C/svg%3E") 17 17, auto !important;
+  }
+
+  html.has-custom-cursor[data-theme='light'],
+  html.has-custom-cursor[data-theme='light'] * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='14' fill='none' stroke='%23121215' stroke-width='1.5'/%3E%3C/svg%3E") 17 17, auto !important;
+  }
+
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role='button'],
+  html.has-custom-cursor .bento-card,
+  html.has-custom-cursor .vh-preview-dock,
+  html.has-custom-cursor a *,
+  html.has-custom-cursor button *,
+  html.has-custom-cursor .bento-card *,
+  html.has-custom-cursor .vh-preview-dock * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='19' fill='rgba(56,189,248,0.12)' stroke='%2338bdf8' stroke-width='1.6'/%3E%3C/svg%3E") 22 22, pointer !important;
   }
 }
 
-.custom-cursor-ring,
 .custom-cursor-dot {
   position: fixed;
   top: 0;
@@ -2753,21 +2771,6 @@ a {
   opacity: 0;
   will-change: transform;
   transition: opacity 0.15s ease;
-}
-
-.custom-cursor-ring-visual {
-  display: block;
-  width: 34px;
-  height: 34px;
-  margin-left: -17px;
-  margin-top: -17px;
-  border-radius: 50%;
-  border: 1.5px solid var(--fg-primary);
-  background: transparent;
-  will-change: transform;
-  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.18s ease,
-    background-color 0.18s ease;
 }
 
 .custom-cursor-dot-visual {
@@ -2783,27 +2786,15 @@ a {
   transition: transform 0.18s ease, background-color 0.2s ease;
 }
 
-.custom-cursor-ring.is-visible,
 .custom-cursor-dot.is-visible {
   opacity: 1;
 }
 
-.custom-cursor-ring.is-hovering .custom-cursor-ring-visual {
-  transform: scale(1.42);
-  border-color: var(--active-accent, #38bdf8);
-  background: color-mix(in srgb, var(--active-accent, #38bdf8) 12%, transparent);
-}
-
 .custom-cursor-dot.is-hovering .custom-cursor-dot-visual {
-  transform: scale(1.3);
-}
-
-.custom-cursor-ring.is-pressed .custom-cursor-ring-visual {
-  transform: scale(0.76);
+  transform: scale(1.35);
 }
 
 @media (hover: none), (pointer: coarse) {
-  .custom-cursor-ring,
   .custom-cursor-dot {
     display: none;
   }

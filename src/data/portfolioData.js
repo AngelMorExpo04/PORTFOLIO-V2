@@ -752,7 +752,9 @@ const RAW_PROJECTS = [
       nodes: ['Multi-File Picker', 'Background Thread', 'Google Magika Detector', 'MarkItDown Converters', 'Live Consolas Preview', 'One-Click Clipboard'],
       codePreview: `pyinstaller --windowed --collect-all markitdown --collect-all magika convertir_gui.py`,
     },
-    images: [],
+    images: [
+      { src: '/assets/projects/pdf-to-markdown.png', caption: { es: 'Icono oficial — Convertir documentos a Markdown', en: 'Official icon — Universal Document-to-Markdown Suite' }, fit: 'contain' },
+    ],
     links: {},
   },
   {

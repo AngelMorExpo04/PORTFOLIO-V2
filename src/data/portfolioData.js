@@ -239,7 +239,9 @@ const RAW_PROJECTS = [
       nodes: ['CSV Inbox', 'Python + Pydantic ETL', 'PostgreSQL 16 + pgvector', 'Hybrid k-NN Classifier', 'dbt Staging & Marts', 'Dagster + Streamlit + MCP'],
       codePreview: `@asset(group_name="elt_finance")\ndef classify_transactions(raw_txs):\n  # Exact Rule -> HNSW Cosine k-NN (k=5)\n  sim = pgvector_hnsw_search(embedding_384)\n  if sim >= 0.85: return AUTO_ASSIGN\n  if sim >= 0.65: return HUMAN_REVIEW_QUEUE`,
     },
-    images: [],
+    images: [
+      { src: '/assets/projects/FDI.png', caption: { es: 'Identidad oficial — Plataforma de Finanzas, Datos e IA', en: 'Official brand mark — AI Personal Finance Data Platform' }, fit: 'contain' },
+    ],
     links: {
       github: 'https://github.com/AngelMorExpo04/personal-finance-data-platform',
     },
